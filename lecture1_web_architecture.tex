@@ -8,6 +8,9 @@
 % DejaVu monospace is Type 1 only, which xdvipdfmx aborts on ("seac") and
 % polyglossia rejects for missing Cyrillic script tables.
 \setmonofont{Roboto Mono}
+% polyglossia needs \cyrillicfonttt defined explicitly when the main language
+% is Russian; otherwise entering verbatim aborts the run.
+\newfontfamily\cyrillicfonttt{Roboto Mono}
 \usepackage[a4paper,margin=2cm]{geometry}
 \usepackage{microtype}
 \usepackage{enumitem}
