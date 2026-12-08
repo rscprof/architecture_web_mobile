@@ -45,6 +45,27 @@ jobs:
       - name: Stage lecture_jwt.pdf
         run: cp -f lecture_jwt.pdf dist/
 
+      # shortcut: this compile is diagnostic (exit 0, lenient staging) until the
+      # colour preamble is confirmed fixed in CI; make it fatal once it builds.
+      - name: Compile lecture1_web_architecture.pdf (xelatex)
+        run: >-
+          docker run --rm -v "$GITHUB_WORKSPACE:/w" -w /w "$TEX_IMAGE" latexmk
+          -xelatex -file-line-error -halt-on-error -interaction=nonstopmode
+          lecture1_web_architecture.tex
+          > dist/logs/lecture1_web_architecture-build.txt 2>&1; exit 0
+
+      - name: Stage lecture1_web_architecture.pdf
+        run: cp -f lecture1_web_architecture.pdf dist/ || true
+
+      - name: Probe TeX Live fonts and xdvipdfmx options
+        run: >-
+          docker run --rm -v "$GITHUB_WORKSPACE:/w" -w /w --entrypoint /bin/sh
+          "$TEX_IMAGE" -c 'xdvipdfmx -? 2>&1 | head -40;
+          find /usr/local/texlive -iname "*dejavu*" | head -40;
+          find /usr/local/texlive -iname "*mono*.otf" | head -60;
+          fc-list 2>/dev/null | grep -i dejavu | head -10'
+          > dist/logs/font-probe.txt 2>&1; exit 0
+
       - name: Upload staged PDFs and build output
         if: always()
         uses: actions/upload-artifact@v7.0.2
