@@ -42,6 +42,7 @@ jobs:
         run: mkdir -p dist && cp -f problems.pdf lecture_jwt.pdf dist/
 
       - name: Copy PDFs and LaTeX logs to dist
+        if: always()
         run: |
           mkdir -p dist/logs
           cp -f problems.pdf dist/ 2>/dev/null || true
@@ -65,3 +66,28 @@ jobs:
           publish_branch: pages
           commit_message: 'Build ${{ github.sha }}'
           keep_files: true
+
+      # ponytail: temporary scaffold - Actions logs need auth; drop once the LaTeX error is fixed and -halt-on-error stays green.
+      - name: Push LaTeX logs to ci-logs branch via API
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, urllib.request
+          tok = os.environ["GITHUB_TOKEN"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          rid = os.environ["GITHUB_RUN_ID"]
+          for name in ("problems.log", "lecture_jwt.log"):
+              if not os.path.exists(name):
+                  print(name, "absent")
+                  continue
+              data = base64.b64encode(open(name, "rb").read()).decode()
+              body = json.dumps({"message": "ci log " + rid, "branch": "ci-logs", "content": data}).encode()
+              url = "https://api.github.com/repos/" + repo + "/contents/logs/" + rid + "-" + name
+              req = urllib.request.Request(url, data=body, method="PUT", headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json", "User-Agent": "ci-log"})
+              try:
+                  print(name, "->", urllib.request.urlopen(req).status)
+              except Exception as exc:
+                  print(name, "-> FAILED", exc)
+          PY
