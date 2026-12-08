@@ -1,0 +1,435 @@
+Unable to find image 'ghcr.io/dante-ev/texlive:2026-B' locally
+2026-B: Pulling from dante-ev/texlive
+970bbfdbcb60: Pulling fs layer
+2b7823745499: Pulling fs layer
+6bf46741db9b: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4a2595264090: Pulling fs layer
+f922974ad925: Pulling fs layer
+a4a37db7a79d: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+3bcd0b04a16c: Pulling fs layer
+9e4eb47a113c: Pulling fs layer
+7691a6c3a423: Pulling fs layer
+8bfeaac87c07: Pulling fs layer
+df95e6b90eb2: Pulling fs layer
+15ad418eaf35: Pulling fs layer
+b1950fce4645: Pulling fs layer
+59988933c013: Pulling fs layer
+b4bfa4923585: Pulling fs layer
+b6b6550de2f6: Pulling fs layer
+618bc9669784: Pulling fs layer
+52ed8f2c1fb1: Pulling fs layer
+218ee45e51c6: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+146b38966dc3: Pulling fs layer
+20ce54b1b277: Pulling fs layer
+44136fa355b3: Already exists
+4f4fb700ef54: Already exists
+15ad418eaf35: Download complete
+4a2595264090: Download complete
+3bcd0b04a16c: Download complete
+618bc9669784: Download complete
+5885d288dbe5: Download complete
+df95e6b90eb2: Download complete
+970bbfdbcb60: Download complete
+8bfeaac87c07: Download complete
+218ee45e51c6: Download complete
+b4bfa4923585: Download complete
+59988933c013: Download complete
+2b7823745499: Download complete
+20ce54b1b277: Download complete
+52ed8f2c1fb1: Download complete
+6bf46741db9b: Download complete
+7691a6c3a423: Download complete
+a4a37db7a79d: Download complete
+20ce54b1b277: Pull complete
+9e4eb47a113c: Download complete
+b1950fce4645: Download complete
+146b38966dc3: Download complete
+f922974ad925: Download complete
+618bc9669784: Pull complete
+b1950fce4645: Pull complete
+59988933c013: Pull complete
+b6b6550de2f6: Download complete
+218ee45e51c6: Pull complete
+b6b6550de2f6: Pull complete
+52ed8f2c1fb1: Pull complete
+4f4fb700ef54: Pull complete
+6bf46741db9b: Pull complete
+f922974ad925: Pull complete
+970bbfdbcb60: Pull complete
+7691a6c3a423: Pull complete
+2b7823745499: Pull complete
+9e4eb47a113c: Pull complete
+15ad418eaf35: Pull complete
+4a2595264090: Pull complete
+3bcd0b04a16c: Pull complete
+a4a37db7a79d: Pull complete
+df95e6b90eb2: Pull complete
+8bfeaac87c07: Pull complete
+b4bfa4923585: Pull complete
+146b38966dc3: Pull complete
+Digest: sha256:3ca058ba3d5a5cbacf0988773fa5b75968bf1de65ba3b9bb8ed50440f958011d
+Status: Downloaded newer image for ghcr.io/dante-ev/texlive:2026-B
+Rc files read (in order):
+  /etc/latexmkrc
+Latexmk: This is Latexmk, John Collins, 9 March 2026. Version 4.88.
+No existing .aux file, so I'll make a simple one, and require run of *latex.
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Category 'other':
+  Rerun of 'pdflatex' forced or previously required:
+    Reason or flag: 'Initial setup'
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -file-line-error -halt-on-error -interaction=nonstopmode -recorder  "problems.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./problems.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-09-09>
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/babel/babel.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/babel/txtbabel.def)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/babel/locale/ru/babel-russian.t
+ex) (/usr/local/texlive/2026/texmf-dist/tex/generic/babel-russian/russianb.ldf
+
+Package babel Warning: No Cyrillic font encoding has been loaded so far.
+(babel)                A font encoding should be declared before babel.
+(babel)                Default `T2A' encoding will be loaded  on input line 78.
+
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/cyrillic/t2aenc.def
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/t2aenc.dfu))))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/gettitlestring/gettitlestring.s
+ty (/usr/local/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/local/texlive/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+))) (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/ifvtex.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/dvipsnam.def)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+(./problems.aux)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/cyrillic/t2acmr.fd)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+kpathsea: Running mktextfm larm1440
+mktextfm: Running mf-nowin -progname=mf \mode:=ljfour; mag:=1; ; nonstopmode; input larm1440
+This is METAFONT, Version 2.71828182 (TeX Live 2026) (preloaded base=mf)
+
+kpathsea: Running mktexmf larm1440
+mf: /root/.texlive2026/texmf-var/fonts/source/lh/lh-t2a/larm1440.mf: successfully generated.
+
+(/root/.texlive2026/texmf-var/fonts/source/lh/lh-t2a/larm1440.mf
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/fikparm.mf
+(/usr/local/texlive/2026/texmf-dist/fonts/source/public/cm/cmbase.mf)
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lcyrbeg.mf)
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lkligtbl.mf)
+>> 14.4
+>> "input ecrm"
+(/usr/local/texlive/2026/texmf-dist/fonts/source/jknappen/ec/ecrm.mf)
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/lh-t2a/lacodes.mf)
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lcyrdefs.mf)
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/leroman.mf
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lxpseudo.mf)
+(/usr/local/texlive/2026/texmf-dist/fonts/source/jknappen/ec/exrulett.mf
+[65] [66] [67] [68] [69] [70] [71] [72] [73] [74] [75] [76] [77] [78] [79]
+[80] [81] [82] [83] [84] [85] [86] [87] [88] [89] [90])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/jknappen/ec/exrllett.mf
+[97] [98] [99] [100] [101] [102] [103] [104] [105] [106] [107] [108] [109]
+[110] [111] [112] [113] [114] [115] [116] [117] [118] [119] [120] [121]
+[122]) (/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgcyru.mf
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgrusu.mf [192]
+[193] [194] [195] [196] [197] [198] [199] [200] [201] [202] [203] [204]
+[205] [206] [207] [208] [209] [210] [211] [212] [213] [214] [215] [216]
+[217] [218] [219] [220] [221] [222] [223] [156])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgt2comu.mf [131]
+[130] [136] [135] [155] [143] [150] [128] [142] [144] [146] [153])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgt2upu.mf [129]
+[132] [133] [134] [137] [138] [141] [145] [147] [148] [149] [152] [154])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgt2lou.mf [140]
+[139] [151]))
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgcyrl.mf
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgrusl.mf [224]
+[225] [226] [227] [228] [229] [230] [231] [232] [233] [234] [235] [236]
+[237] [238] [239] [240] [241] [242] [243] [244] [245] [246] [247] [248]
+[249] [250] [251] [252] [253] [254] [255] [188])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgt2coml.mf [163]
+[162] [167] [187] [175] [182] [160] [168] [174] [176] [178] [185])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgt2upl.mf [161]
+[164] [165] [166] [169] [170] [173] [177] [179] [180] [181] [184] [186])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgt2lol.mf [172]
+[171] [183]))
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgcyrsym.mf [13]
+[14] [15] [22] [24] [23] [34] [157] [158] [159] [189] [190] [191])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgengsym.mf [16]
+[17] [21] [32] [33] [35] [36] [37] [39] [40] [41] [42] [43] [44] [45] [46]
+[47] [58] [59] [60] [62] [61] [64] [91] [92] [93] [94] [95] [96] [123] [124]
+[125] [126] [127])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgromp.mf [38]
+[63]) (/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgrdigit.mf
+[48] [49] [50] [51] [52] [53] [54] [55] [56] [57])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgrlig.mf [25]
+[26] [28] [27] [29] [30] [31])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgcyracc.mf [0]
+[1] [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] [12] [19] [20] [18])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/llvligtb.mf)
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/llrligtb.mf)
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/lh-t2a/laliker.mf) ) ) )
+(some charht values had to be adjusted by as much as 0.07544pt)
+Font metrics written on larm1440.tfm.
+Output written on larm1440.600gf (256 characters, 69804 bytes).
+Transcript written on larm1440.log.
+mktextfm: /root/.texlive2026/texmf-var/fonts/tfm/lh/lh-t2a/larm1440.tfm: successfully generated.
+ [1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr
+/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t2a.enc}]
+kpathsea: Running mktextfm labx1440
+mktextfm: Running mf-nowin -progname=mf \mode:=ljfour; mag:=1; ; nonstopmode; input labx1440
+This is METAFONT, Version 2.71828182 (TeX Live 2026) (preloaded base=mf)
+
+kpathsea: Running mktexmf labx1440
+mf: /root/.texlive2026/texmf-var/fonts/source/lh/lh-t2a/labx1440.mf: successfully generated.
+
+(/root/.texlive2026/texmf-var/fonts/source/lh/lh-t2a/labx1440.mf
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/fikparm.mf
+(/usr/local/texlive/2026/texmf-dist/fonts/source/public/cm/cmbase.mf)
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lcyrbeg.mf)
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lkligtbl.mf)
+>> 14.4
+>> "input ecbx"
+(/usr/local/texlive/2026/texmf-dist/fonts/source/jknappen/ec/ecbx.mf)
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/lh-t2a/lacodes.mf)
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lcyrdefs.mf)
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/leroman.mf
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lxpseudo.mf)
+(/usr/local/texlive/2026/texmf-dist/fonts/source/jknappen/ec/exrulett.mf
+[65] [66] [67] [68] [69] [70] [71] [72] [73] [74] [75] [76] [77] [78] [79]
+[80] [81] [82] [83] [84] [85] [86] [87] [88] [89] [90])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/jknappen/ec/exrllett.mf
+[97] [98] [99] [100] [101] [102] [103] [104] [105] [106] [107] [108] [109]
+[110] [111] [112] [113] [114] [115] [116] [117] [118] [119] [120] [121]
+[122]) (/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgcyru.mf
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgrusu.mf [192]
+[193] [194] [195] [196] [197] [198] [199] [200] [201] [202] [203] [204]
+[205] [206] [207] [208] [209] [210] [211] [212] [213] [214] [215] [216]
+[217] [218] [219] [220] [221] [222] [223] [156])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgt2comu.mf [131]
+[130] [136] [135] [155] [143] [150] [128] [142] [144] [146] [153])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgt2upu.mf [129]
+[132] [133] [134] [137] [138] [141] [145] [147] [148] [149] [152] [154])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgt2lou.mf [140]
+[139] [151]))
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgcyrl.mf
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgrusl.mf [224]
+[225] [226] [227] [228] [229] [230] [231] [232] [233] [234] [235] [236]
+[237] [238] [239] [240] [241] [242] [243] [244] [245] [246] [247] [248]
+[249] [250] [251] [252] [253] [254] [255] [188])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgt2coml.mf [163]
+[162] [167] [187] [175] [182] [160] [168] [174] [176] [178] [185])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgt2upl.mf [161]
+[164] [165] [166] [169] [170] [173] [177] [179] [180] [181] [184] [186])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgt2lol.mf [172]
+[171] [183]))
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgcyrsym.mf [13]
+[14] [15] [22] [24] [23] [34] [157] [158] [159] [189] [190] [191])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgengsym.mf [16]
+[17] [21] [32] [33] [35] [36] [37] [39] [40] [41] [42] [43] [44] [45] [46]
+[47] [58] [59] [60] [62] [61] [64] [91] [92] [93] [94] [95] [96] [123] [124]
+[125] [126] [127])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgromp.mf [38]
+[63]) (/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgrdigit.mf
+[48] [49] [50] [51] [52] [53] [54] [55] [56] [57])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgrlig.mf [25]
+[26] [28] [27] [29] [30] [31])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/lgcyracc.mf [0]
+[1] [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] [12] [19] [20] [18])
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/llvligtb.mf)
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/base/llrligtb.mf)
+(/usr/local/texlive/2026/texmf-dist/fonts/source/lh/lh-t2a/laliker.mf) ) ) )
+Font metrics written on labx1440.tfm.
+Output written on labx1440.600gf (256 characters, 69436 bytes).
+Transcript written on labx1440.log.
+mktextfm: /root/.texlive2026/texmf-var/fonts/tfm/lh/lh-t2a/labx1440.tfm: successfully generated.
+
+No file problems.toc.
+[2]
+Overfull \hbox (6.37099pt too wide) in paragraph at lines 109--111
+[]\T2A/cmr/m/n/10 База дан-ных та-риф-ных пла-нов опе-ра-то-ра. По-ля: на-зва-н
+ие, тип ве-ща-ния (обыч-ный/HD),
+[3]
+Overfull \hbox (8.10667pt too wide) in paragraph at lines 128--133
+[]\T2A/cmr/m/n/10 База дан-ных эва-ку-и-ро-ван-ных ав-то-мо-би-лей. По-ля: ули-
+ца, ав-то-сто-ян-ка, GPS-координаты,
+[4{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc
+}] (/usr/local/texlive/2026/texmf-dist/tex/latex/cyrillic/t2acmtt.fd) [5]
+[6] (./problems.aux)
+
+Package rerunfilecheck Warning: File `problems.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information)</usr/local/texlive/2026/te
+xmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></usr/local/texlive/2026/texm
+f-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2026/texmf-
+dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2026/texmf-di
+st/fonts/type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2026/texmf-dist
+/fonts/type1/public/cm-super/sfrm1440.pfb></usr/local/texlive/2026/texmf-dist/f
+onts/type1/public/cm-super/sftt1000.pfb>
+Output written on problems.pdf (6 pages, 140498 bytes).
+Transcript written on problems.log.
+Latexmk: Getting log file 'problems.log'
+Latexmk: Examining 'problems.fls'
+Latexmk: Examining 'problems.log'
+Latexmk: Missing input file 'problems.toc' message in .log file:
+  No file problems.toc.
+Latexmk: References changed.
+Latexmk: Log file says output to 'problems.pdf'
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  problems.aux
+  problems.out
+  problems.toc
+
+------------
+Run number 2 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -file-line-error -halt-on-error -interaction=nonstopmode -recorder  "problems.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./problems.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-09-09>
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/babel/babel.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/babel/txtbabel.def)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/babel/locale/ru/babel-russian.t
+ex) (/usr/local/texlive/2026/texmf-dist/tex/generic/babel-russian/russianb.ldf
+
+Package babel Warning: No Cyrillic font encoding has been loaded so far.
+(babel)                A font encoding should be declared before babel.
+(babel)                Default `T2A' encoding will be loaded  on input line 78.
+
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/cyrillic/t2aenc.def
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/t2aenc.dfu))))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/gettitlestring/gettitlestring.s
+ty (/usr/local/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/local/texlive/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+))) (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/ifvtex.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/dvipsnam.def)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+(./problems.aux
+(/usr/local/texlive/2026/texmf-dist/tex/latex/cyrillic/t2acmr.fd))
+(./problems.out) (./problems.out)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) [1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr
+/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t2a.enc}]
+(./problems.toc (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd)) [2]
+Overfull \hbox (6.37099pt too wide) in paragraph at lines 109--111
+[]\T2A/cmr/m/n/10 База дан-ных та-риф-ных пла-нов опе-ра-то-ра. По-ля: на-зва-н
+ие, тип ве-ща-ния (обыч-ный/HD),
+[3]
+Overfull \hbox (8.10667pt too wide) in paragraph at lines 128--133
+[]\T2A/cmr/m/n/10 База дан-ных эва-ку-и-ро-ван-ных ав-то-мо-би-лей. По-ля: ули-
+ца, ав-то-сто-ян-ка, GPS-координаты,
+[4{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc
+}] (/usr/local/texlive/2026/texmf-dist/tex/latex/cyrillic/t2acmtt.fd) [5]
+[6] (./problems.aux) )
+(see the transcript file for additional information)</usr/local/texlive/2026/te
+xmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></usr/local/texlive/2026/texm
+f-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2026/texmf-
+dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2026/texmf-di
+st/fonts/type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2026/texmf-dist
+/fonts/type1/public/cm-super/sfrm1440.pfb></usr/local/texlive/2026/texmf-dist/f
+onts/type1/public/cm-super/sftt1000.pfb>
+Output written on problems.pdf (6 pages, 154270 bytes).
+Transcript written on problems.log.
+Latexmk: Getting log file 'problems.log'
+Latexmk: Examining 'problems.fls'
+Latexmk: Examining 'problems.log'
+Latexmk: Log file says output to 'problems.pdf'
+Latexmk: All targets (problems.pdf) are up-to-date
+
