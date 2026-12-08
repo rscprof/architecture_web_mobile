@@ -17,7 +17,10 @@
 % Основные шрифты (кроссплатформенные)
 \setmainfont{DejaVu Serif}
 \setsansfont{DejaVu Sans}
-\setmonofont{DejaVu Sans Mono}
+% Roboto Mono (OpenType) instead of DejaVu Sans Mono: in TeX Live 2026 the
+% DejaVu monospace is Type 1 only, which xdvipdfmx aborts on ("seac") and
+% polyglossia rejects for missing Cyrillic script tables.
+\setmonofont{Roboto Mono}
 
 % Для polyglossia кириллица
 \newfontfamily\cyrillicfont{DejaVu Serif}
