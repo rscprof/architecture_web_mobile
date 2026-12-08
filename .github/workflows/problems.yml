@@ -41,9 +41,23 @@ jobs:
       - name: Copy PDFs into dist for Pages
         run: mkdir -p dist && cp -f problems.pdf lecture_jwt.pdf dist/
 
+      - name: Copy PDFs and LaTeX logs to dist
+        run: |
+          mkdir -p dist/logs
+          cp -f problems.pdf dist/ 2>/dev/null || true
+          cp -f lecture_jwt.pdf dist/ 2>/dev/null || true
+          cp -f problems.log dist/logs/ 2>/dev/null || true
+          cp -f lecture_jwt.log dist/logs/ 2>/dev/null || true
+          for f in problems.log lecture_jwt.log; do
+            if [ -f "$f" ]; then
+              grep -n -E '! |Undefined|Fatal|Missing' "$f" | head -n 60 > dist/logs/${f%.log}-errors.txt
+            fi
+          done
+
       # shortcut: branch-based Pages needs secrets.ACCESS_TOKEN (a PAT); pushes
       # made with GITHUB_TOKEN from a workflow do not trigger a Pages build.
       - name: Publish PDFs to GitHub Pages (pages branch)
+        if: always()
         uses: peaceiris/actions-gh-pages@v4.1.0
         with:
           github_token: ${{ secrets.ACCESS_TOKEN }}
