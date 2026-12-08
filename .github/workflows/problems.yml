@@ -45,16 +45,15 @@ jobs:
       - name: Stage lecture_jwt.pdf
         run: cp -f lecture_jwt.pdf dist/
 
-      # shortcut: this compile and the probe run with if: always() so their
-      # logs reach Pages even while lecture_jwt fails; make the lecture1
-      # compile fatal once it builds.
+      # shortcut: the lecture1 compile and the font probe keep if: always()
+      # so their logs are published to Pages even when another compile fails.
       - name: Compile lecture1_web_architecture.pdf (xelatex)
         if: always()
         run: >-
           docker run --rm -v "$GITHUB_WORKSPACE:/w" -w /w "$TEX_IMAGE" latexmk
           -xelatex -file-line-error -halt-on-error -interaction=nonstopmode
           lecture1_web_architecture.tex
-          > dist/logs/lecture1_web_architecture-build.txt 2>&1; exit 0
+          > dist/logs/lecture1_web_architecture-build.txt 2>&1
 
       - name: Stage lecture1_web_architecture.pdf
         if: always()
