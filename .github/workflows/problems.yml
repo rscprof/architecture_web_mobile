@@ -1,52 +1,53 @@
-name: Build LaTeX document
-on: [push]
+name: Build LaTeX documents
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: latex-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build_latex:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - name: Set up Git repository
-        uses: actions/checkout@v2
-      - name: Compile LaTeX document
-        uses: dante-ev/latex-action@latest
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Build problems.pdf (latexmk)
+        uses: dante-ev/latex-action@2026-D
         with:
           root_file: problems.tex
-          compiler: pdflatex
-      - name: Compile LaTeX document #2
-        uses: dante-ev/latex-action@latest
-        with:
-          root_file: problems.tex
-          compiler: pdflatex
-      - name: Compile LaTeX document #3
-        uses: dante-ev/latex-action@latest
-        with:
-          root_file: problems.tex
-          compiler: pdflatex
 
-
-      - name: Compile LaTeX document
-        uses: dante-ev/latex-action@latest
+      - name: Build lecture_jwt.pdf (latexmk + xelatex, DejaVu system fonts)
+        uses: dante-ev/latex-action@2026-D
         with:
           root_file: lecture_jwt.tex
-          compiler: xelatex
-      - name: Compile LaTeX document #2
-        uses: dante-ev/latex-action@latest
-        with:
-          root_file: lecture_jwt.tex
-          compiler: xelatex
-      - name: Compile LaTeX document #3
-        uses: dante-ev/latex-action@latest
-        with:
-          root_file: lecture_jwt.tex
-          compiler: xelatex
+          latexmk_use_xelatex: true
+          extra_system_packages: fonts-dejavu-core
 
-
-      - name: create directory
-        shell: bash
-        run: mkdir dist &&  cp problems.pdf dist && cp lecture_jwt.pdf dist
-      - name: Publish generated content to GitHub Pages
-        uses: tsunematsu21/actions-publish-gh-pages@v1.0.2
+      - name: Upload generated PDFs
+        uses: actions/upload-artifact@v7.0.2
         with:
-          dir: dist
-          branch: pages
-          token: ${{ secrets.ACCESS_TOKEN }}
-          
+          name: latex-pdfs
+          path: |
+            problems.pdf
+            lecture_jwt.pdf
+
+      - name: Copy PDFs into dist for Pages
+        run: mkdir -p dist && cp -f problems.pdf lecture_jwt.pdf dist/
+
+      # shortcut: branch-based Pages needs secrets.ACCESS_TOKEN (a PAT); pushes
+      # made with GITHUB_TOKEN from a workflow do not trigger a Pages build.
+      - name: Publish PDFs to GitHub Pages (pages branch)
+        uses: peaceiris/actions-gh-pages@v4.1.0
+        with:
+          github_token: ${{ secrets.ACCESS_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: pages
+          commit_message: 'Build ${{ github.sha }}'
+          keep_files: true
