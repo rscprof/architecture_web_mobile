@@ -45,9 +45,11 @@ jobs:
       - name: Stage lecture_jwt.pdf
         run: cp -f lecture_jwt.pdf dist/
 
-      # shortcut: this compile is diagnostic (exit 0, lenient staging) until the
-      # colour preamble is confirmed fixed in CI; make it fatal once it builds.
+      # shortcut: this compile and the probe run with if: always() so their
+      # logs reach Pages even while lecture_jwt fails; make the lecture1
+      # compile fatal once it builds.
       - name: Compile lecture1_web_architecture.pdf (xelatex)
+        if: always()
         run: >-
           docker run --rm -v "$GITHUB_WORKSPACE:/w" -w /w "$TEX_IMAGE" latexmk
           -xelatex -file-line-error -halt-on-error -interaction=nonstopmode
@@ -55,9 +57,11 @@ jobs:
           > dist/logs/lecture1_web_architecture-build.txt 2>&1; exit 0
 
       - name: Stage lecture1_web_architecture.pdf
+        if: always()
         run: cp -f lecture1_web_architecture.pdf dist/ || true
 
       - name: Probe TeX Live fonts and xdvipdfmx options
+        if: always()
         run: >-
           docker run --rm -v "$GITHUB_WORKSPACE:/w" -w /w --entrypoint /bin/sh
           "$TEX_IMAGE" -c 'xdvipdfmx -? 2>&1 | head -40;
