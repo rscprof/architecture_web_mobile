@@ -14,50 +14,49 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      # Pinned to TeX Live 2026-B (same image latex-action@2026-B builds on):
+      # in 2026-D, DejaVu Sans Mono's obsolete seac Type 1 operator makes
+      # xdvipdfmx abort, so lecture_jwt.pdf is never produced. Upgrade the
+      # tag when the font/xdvipdfmx issue is fixed upstream.
+      TEX_IMAGE: ghcr.io/dante-ev/texlive:2026-B
     steps:
       - name: Check out repository
         uses: actions/checkout@v7.0.1
 
-      - name: Build problems.pdf (latexmk)
-        uses: dante-ev/latex-action@2026-D
-        with:
-          root_file: problems.tex
+      - name: Prepare dist
+        run: mkdir -p dist/logs
 
-      - name: Build lecture_jwt.pdf (latexmk + xelatex, DejaVu system fonts)
-        uses: dante-ev/latex-action@2026-D
-        with:
-          root_file: lecture_jwt.tex
-          latexmk_use_xelatex: true
-          extra_system_packages: fonts-dejavu-core
+      - name: Compile problems.pdf (pdflatex)
+        run: >-
+          docker run --rm -v "$GITHUB_WORKSPACE:/w" -w /w "$TEX_IMAGE" latexmk
+          -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+          problems.tex > dist/logs/problems-build.txt 2>&1
 
-      - name: Upload generated PDFs
+      - name: Stage problems.pdf
+        run: cp -f problems.pdf dist/
+
+      - name: Compile lecture_jwt.pdf (xelatex)
+        run: >-
+          docker run --rm -v "$GITHUB_WORKSPACE:/w" -w /w "$TEX_IMAGE" latexmk
+          -xelatex -file-line-error -halt-on-error -interaction=nonstopmode
+          lecture_jwt.tex > dist/logs/lecture_jwt-build.txt 2>&1
+
+      - name: Stage lecture_jwt.pdf
+        run: cp -f lecture_jwt.pdf dist/
+
+      - name: Upload staged PDFs and build output
+        if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
           name: latex-pdfs
-          path: |
-            problems.pdf
-            lecture_jwt.pdf
+          path: dist/
 
-      - name: Copy PDFs into dist for Pages
-        run: mkdir -p dist && cp -f problems.pdf lecture_jwt.pdf dist/
-
-      - name: Copy PDFs and LaTeX logs to dist
-        if: always()
-        run: |
-          mkdir -p dist/logs
-          cp -f problems.pdf dist/ 2>/dev/null || true
-          cp -f lecture_jwt.pdf dist/ 2>/dev/null || true
-          cp -f problems.log dist/logs/ 2>/dev/null || true
-          cp -f lecture_jwt.log dist/logs/ 2>/dev/null || true
-          for f in problems.log lecture_jwt.log; do
-            if [ -f "$f" ]; then
-              grep -n -E '! |Undefined|Fatal|Missing' "$f" | head -n 60 > dist/logs/${f%.log}-errors.txt
-            fi
-          done
-
-      # shortcut: branch-based Pages needs secrets.ACCESS_TOKEN (a PAT); pushes
-      # made with GITHUB_TOKEN from a workflow do not trigger a Pages build.
-      - name: Publish PDFs to GitHub Pages (pages branch)
+      # shortcut: publishing on failure (keep_files) keeps the last good PDFs
+      # while putting the compiler output on the pages branch, readable
+      # without a repo token; upgrade to artifact-only publishing once
+      # Actions logs are reachable with a token.
+      - name: Publish PDFs and build output to GitHub Pages
         if: always()
         uses: peaceiris/actions-gh-pages@v4.1.0
         with:
@@ -66,28 +65,3 @@ jobs:
           publish_branch: pages
           commit_message: 'Build ${{ github.sha }}'
           keep_files: true
-
-      # ponytail: temporary scaffold - Actions logs need auth; drop once the LaTeX error is fixed and -halt-on-error stays green.
-      - name: Push LaTeX logs to ci-logs branch via API
-        if: always()
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python3 - <<'PY'
-          import base64, json, os, urllib.request
-          tok = os.environ["GITHUB_TOKEN"]
-          repo = os.environ["GITHUB_REPOSITORY"]
-          rid = os.environ["GITHUB_RUN_ID"]
-          for name in ("problems.log", "lecture_jwt.log"):
-              if not os.path.exists(name):
-                  print(name, "absent")
-                  continue
-              data = base64.b64encode(open(name, "rb").read()).decode()
-              body = json.dumps({"message": "ci log " + rid, "branch": "ci-logs", "content": data}).encode()
-              url = "https://api.github.com/repos/" + repo + "/contents/logs/" + rid + "-" + name
-              req = urllib.request.Request(url, data=body, method="PUT", headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json", "User-Agent": "ci-log"})
-              try:
-                  print(name, "->", urllib.request.urlopen(req).status)
-              except Exception as exc:
-                  print(name, "-> FAILED", exc)
-          PY
