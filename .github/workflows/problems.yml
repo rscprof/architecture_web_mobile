@@ -24,14 +24,14 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7.0.1
 
-      - name: Prepare dist
-        run: mkdir -p dist/logs
+      - name: Prepare dist and buildlogs
+        run: mkdir -p dist buildlogs
 
       - name: Compile problems.pdf (pdflatex)
         run: >-
           docker run --rm -v "$GITHUB_WORKSPACE:/w" -w /w "$TEX_IMAGE" latexmk
           -pdf -file-line-error -halt-on-error -interaction=nonstopmode
-          problems.tex > dist/logs/problems-build.txt 2>&1
+          problems.tex > buildlogs/problems-build.txt 2>&1
 
       - name: Stage problems.pdf
         run: cp -f problems.pdf dist/
@@ -40,20 +40,21 @@ jobs:
         run: >-
           docker run --rm -v "$GITHUB_WORKSPACE:/w" -w /w "$TEX_IMAGE" latexmk
           -xelatex -file-line-error -halt-on-error -interaction=nonstopmode
-          lecture_jwt.tex > dist/logs/lecture_jwt-build.txt 2>&1
+          lecture_jwt.tex > buildlogs/lecture_jwt-build.txt 2>&1
 
       - name: Stage lecture_jwt.pdf
         run: cp -f lecture_jwt.pdf dist/
 
       # shortcut: the lecture1 compile and the font probe keep if: always()
-      # so their logs are published to Pages even when another compile fails.
+      # so their logs are uploaded to the run artifacts even when another
+      # compile fails.
       - name: Compile lecture1_web_architecture.pdf (xelatex)
         if: always()
         run: >-
           docker run --rm -v "$GITHUB_WORKSPACE:/w" -w /w "$TEX_IMAGE" latexmk
           -xelatex -file-line-error -halt-on-error -interaction=nonstopmode
           lecture1_web_architecture.tex
-          > dist/logs/lecture1_web_architecture-build.txt 2>&1
+          > buildlogs/lecture1_web_architecture-build.txt 2>&1
 
       - name: Stage lecture1_web_architecture.pdf
         if: always()
@@ -67,19 +68,19 @@ jobs:
           find /usr/local/texlive -iname "*dejavu*" | head -40;
           find /usr/local/texlive -iname "*mono*.otf" | head -60;
           fc-list 2>/dev/null | grep -i dejavu | head -10'
-          > dist/logs/font-probe.txt 2>&1; exit 0
+          > buildlogs/font-probe.txt 2>&1; exit 0
 
       - name: Upload staged PDFs and build output
         if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
           name: latex-pdfs
-          path: dist/
+          path: |
+            dist/
+            buildlogs/
 
       # shortcut: publishing on failure (keep_files) keeps the last good PDFs
-      # while putting the compiler output on the pages branch, readable
-      # without a repo token; upgrade to artifact-only publishing once
-      # Actions logs are reachable with a token.
+      # on Pages; build logs stay in the run artifacts instead.
       - name: Publish PDFs and build output to GitHub Pages
         if: always()
         uses: peaceiris/actions-gh-pages@v4.1.0
